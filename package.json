@@ -1,0 +1,15 @@
+{
+  "name": "cupula-capital-lp",
+  "version": "1.0.0",
+  "description": "Landing Page Cúpula Capital",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "build": "echo 'Nenhum build necessário para arquivos estáticos'"
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  },
+  "author": "Cúpula Capital",
+  "license": "ISC"
+}
