@@ -107,17 +107,19 @@ document.addEventListener('DOMContentLoaded', () => {
         leadForm.addEventListener('submit', (e) => {
             e.preventDefault();
             
+            const getValue = (id) => document.getElementById(id) ? document.getElementById(id).value : '';
+            
             // Get form values
             const formData = {
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                whatsapp: document.getElementById('whatsapp').value,
-                investment: document.getElementById('investment').value,
-                consortium_experience: document.getElementById('consortium_experience').value,
-                utm_source: document.getElementById('utm_source').value,
-                utm_campaign: document.getElementById('utm_campaign').value,
-                utm_medium: document.getElementById('utm_medium').value,
-                utm_content: document.getElementById('utm_content').value
+                name: getValue('name'),
+                email: getValue('email'),
+                whatsapp: getValue('whatsapp'),
+                investment: getValue('investment'),
+                consortium_experience: getValue('consortium_experience'),
+                utm_source: getValue('utm_source'),
+                utm_campaign: getValue('utm_campaign'),
+                utm_medium: getValue('utm_medium'),
+                utm_content: getValue('utm_content')
             };
             
             // Here you would typically send the data to a backend or CRM
