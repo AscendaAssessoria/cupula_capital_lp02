@@ -148,20 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     submitBtn.style.background = 'var(--success-green)';
                     submitBtn.style.color = '#fff';
                     
-                    // Reset form after delay
+                    // Redireciona para a página de obrigado
                     setTimeout(() => {
-                        leadForm.reset();
-                        closeModal();
-                        
-                        // Restore button
-                        setTimeout(() => {
-                            submitBtn.innerText = originalText;
-                            submitBtn.style.background = '';
-                            submitBtn.style.color = '';
-                            submitBtn.disabled = false;
-                        }, 500);
-                        
-                    }, 2000);
+                        window.location.href = 'obrigado.html';
+                    }, 1000);
                 } else {
                     throw new Error('Erro na resposta do webhook');
                 }
