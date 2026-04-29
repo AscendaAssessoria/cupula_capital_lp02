@@ -4,6 +4,19 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     
+    // 0. Capture UTM parameters from URL and populate hidden fields
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmFields = ['utm_source', 'utm_campaign', 'utm_medium', 'utm_content'];
+    
+    utmFields.forEach(param => {
+        if (urlParams.has(param)) {
+            const input = document.getElementById(param);
+            if (input) {
+                input.value = urlParams.get(param);
+            }
+        }
+    });
+
     // 1. Navbar Scroll Effect
     const navbar = document.querySelector('.navbar');
     
@@ -99,39 +112,73 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: document.getElementById('name').value,
                 email: document.getElementById('email').value,
                 whatsapp: document.getElementById('whatsapp').value,
-                investment: document.getElementById('investment').value
+                investment: document.getElementById('investment').value,
+                consortium_experience: document.getElementById('consortium_experience').value,
+                utm_source: document.getElementById('utm_source').value,
+                utm_campaign: document.getElementById('utm_campaign').value,
+                utm_medium: document.getElementById('utm_medium').value,
+                utm_content: document.getElementById('utm_content').value
             };
             
             // Here you would typically send the data to a backend or CRM
             console.log('Lead Capturado:', formData);
             
-            // Simulate API Call / Loading State
             const submitBtn = leadForm.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerText;
             submitBtn.innerText = 'Enviando...';
             submitBtn.disabled = true;
+
+            // URL do Webhook do seu CRM (Make, Zapier, RD Station, ActiveCampaign, etc)
+            const WEBHOOK_URL = 'COLE_AQUI_A_URL_DO_SEU_WEBHOOK';
             
-            setTimeout(() => {
-                // Success state
-                submitBtn.innerText = 'Solicitação Enviada!';
-                submitBtn.style.background = 'var(--success-green)';
+            fetch(WEBHOOK_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                // Considera sucesso se o status for 2xx ou se a requisição for aceita (opaque response)
+                if (response.ok || response.type === 'opaque' || response.status === 200) {
+                    // Success state
+                    submitBtn.innerText = 'Solicitação Enviada!';
+                    submitBtn.style.background = 'var(--success-green)';
+                    submitBtn.style.color = '#fff';
+                    
+                    // Reset form after delay
+                    setTimeout(() => {
+                        leadForm.reset();
+                        closeModal();
+                        
+                        // Restore button
+                        setTimeout(() => {
+                            submitBtn.innerText = originalText;
+                            submitBtn.style.background = '';
+                            submitBtn.style.color = '';
+                            submitBtn.disabled = false;
+                        }, 500);
+                        
+                    }, 2000);
+                } else {
+                    throw new Error('Erro na resposta do webhook');
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao enviar lead:', error);
+                // Error state
+                submitBtn.innerText = 'Erro ao enviar. Tente novamente.';
+                submitBtn.style.background = 'var(--danger-red)';
                 submitBtn.style.color = '#fff';
                 
-                // Reset form after delay
+                // Restore button after delay
                 setTimeout(() => {
-                    leadForm.reset();
-                    closeModal();
-                    
-                    // Restore button
-                    setTimeout(() => {
-                        submitBtn.innerText = originalText;
-                        submitBtn.style.background = '';
-                        submitBtn.style.color = '';
-                        submitBtn.disabled = false;
-                    }, 500);
-                    
-                }, 2000);
-            }, 1500);
+                    submitBtn.innerText = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.style.color = '';
+                    submitBtn.disabled = false;
+                }, 3000);
+            });
         });
     }
 

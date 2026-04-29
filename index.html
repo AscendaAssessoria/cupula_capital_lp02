@@ -255,6 +255,21 @@
                     </select>
                 </div>
 
+                <div class="form-group">
+                    <label for="consortium_experience">Você já utilizou consórcio anteriormente?</label>
+                    <select id="consortium_experience" name="consortium_experience" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+
+                <!-- Campos Ocultos para UTMs -->
+                <input type="hidden" id="utm_source" name="utm_source" value="">
+                <input type="hidden" id="utm_campaign" name="utm_campaign" value="">
+                <input type="hidden" id="utm_medium" name="utm_medium" value="">
+                <input type="hidden" id="utm_content" name="utm_content" value="">
+
                 <button type="submit" class="btn btn-primary btn-block mt-md">
                     Solicitar Minha Análise
                 </button>
